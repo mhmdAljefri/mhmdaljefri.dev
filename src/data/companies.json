@@ -1,0 +1,9 @@
+{
+  "list": [
+    { "name": "Salla", "domain": "salla.sa", "link": "https://salla.sa", "ar": "سلة" },
+    { "name": "Jisr", "domain": "jisr.net", "link": "https://jisr.net", "ar": "جسر" },
+    { "name": "Qawafel", "domain": "qawafel.sa", "link": "https://qawafel.sa", "ar": "قوافل" },
+    { "name": "Benchmark", "domain": "benchmark.ae", "link": "https://benchmark.ae", "ar": "" },
+    { "name": "Moheye", "domain": "moheye.net", "link": "https://www.moheye.net/", "ar": "" }
+  ]
+}
