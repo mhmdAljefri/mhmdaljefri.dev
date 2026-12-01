@@ -11,6 +11,21 @@ export type PostSummary = {
   readingTime: string;
 };
 
+// Plain-text summary of a markdown body, for meta descriptions (~155 chars).
+export function excerpt(markdown: string, max = 155): string {
+  const text = markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/^#+\s.*$/gm, " ")
+    .replace(/[*_`>#~|-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= max) return text;
+  return text.slice(0, text.lastIndexOf(" ", max - 1)).replace(/[,.;:]$/, "") + "…";
+}
+
 export function getPosts(): PostSummary[] {
   const directoryPath = path.join(process.cwd(), "content", "blog");
 
