@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   IBM_Plex_Sans,
   IBM_Plex_Sans_Arabic,
@@ -11,6 +11,8 @@ import "./portfolio.css";
 import { Nav } from "@/components/portfolio/nav";
 import { SiteEffects } from "@/components/portfolio/site-effects";
 import { social } from "@/data/social";
+import { JsonLd } from "@/components/json-ld";
+import { site } from "@/lib/site";
 
 const body = IBM_Plex_Sans({
   weight: ["400", "500", "600", "700"],
@@ -37,18 +39,54 @@ const arabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "Mohammed Aljefri — Designer and developer",
-  description:
-    "Mohammed Aljefri designs and engineers interactive UI and products for teams across the Gulf.",
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s — ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
   keywords: [
+    "Mohammed Aljefri",
     "UI Engineer",
     "Product Designer",
     "Frontend Developer",
-    "Reactjs Developer",
-    "Nextjs Developer",
-    "Typescript Developer",
+    "React Developer",
+    "Next.js Developer",
+    "TypeScript Developer",
     "RTL Arabic UI",
   ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    locale: site.locale,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    creator: site.twitter,
+    site: site.twitter,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: site.themeColor,
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -62,6 +100,30 @@ export default function RootLayout({
       className={`dark ${body.variable} ${display.variable} ${mono.variable} ${arabic.variable}`}
     >
       <body className={body.className}>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Person",
+                "@id": `${site.url}/#person`,
+                name: site.name,
+                url: site.url,
+                jobTitle: site.jobTitle,
+                image: `${site.url}/brand/icon-512.png`,
+                sameAs: site.sameAs,
+              },
+              {
+                "@type": "WebSite",
+                "@id": `${site.url}/#website`,
+                name: site.name,
+                url: site.url,
+                inLanguage: "en",
+                publisher: { "@id": `${site.url}/#person` },
+              },
+            ],
+          }}
+        />
         <SiteEffects />
         <Nav />
         {children}
