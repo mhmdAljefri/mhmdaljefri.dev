@@ -11,6 +11,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* safety net: nothing wider than the screen can make the page swipe sideways
+     (clip, unlike hidden, also holds on iOS and keeps position: sticky working) */
+  overflow-x: clip;
 }
 
 body {
@@ -617,6 +620,10 @@ html.has-cursor .pf-cursor-label {
 }
 
 @media (max-width: 640px) {
+  /* scale the company names with the screen so the longest one ("Benchmark") fits */
+  .pf-cflow {
+    font-size: min(40px, 9vw);
+  }
   .pf-nav .links {
     gap: 16px;
   }
