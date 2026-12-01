@@ -1,47 +1,55 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
+import {
+  IBM_Plex_Sans,
+  IBM_Plex_Sans_Arabic,
+  JetBrains_Mono,
+  Syne,
+} from "next/font/google";
 
 import "./globals.css";
-import { ModeToggle } from "@/components/mode-toggler";
-import Link from "next/link";
-import { Text } from "@/components/ui/text";
-import { Carousel } from "@/components/carousel";
-import Image from "next/image";
+import "./portfolio.css";
+import { Nav } from "@/components/portfolio/nav";
+import { SiteEffects } from "@/components/portfolio/site-effects";
+import { social } from "@/data/social";
 
-const font = IBM_Plex_Sans({
-  weight: ["100", "200", "300", "400", "500", "600", "700"],
+const body = IBM_Plex_Sans({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
+  variable: "--font-body",
+});
+
+const display = Syne({
+  weight: ["500", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+
+const mono = JetBrains_Mono({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
+
+const arabic = IBM_Plex_Sans_Arabic({
+  weight: ["500", "700"],
+  subsets: ["arabic"],
+  variable: "--font-ar",
 });
 
 export const metadata: Metadata = {
-  title: "Mohammed Aljefri",
+  title: "Mohammed Aljefri — Designer and developer",
   description:
-    "Fullstack Web Developer. Passionate about startups, open source, and crafting captivating digital experiences.",
+    "Mohammed Aljefri designs and engineers interactive UI and products for teams across the Gulf.",
   keywords: [
-    "Reactjs Developer",
+    "UI Engineer",
+    "Product Designer",
     "Frontend Developer",
-    "Tech Lead",
+    "Reactjs Developer",
     "Nextjs Developer",
     "Typescript Developer",
-    "Open source Developer",
+    "RTL Arabic UI",
   ],
 };
-
-const social = [
-  {
-    icon: "linkedin",
-    link: "https://www.linkedin.com/in/mhmdaljefri/",
-  },
-  {
-    icon: "github",
-    link: "https://github.com/mhmdaljefri/",
-  },
-  {
-    icon: "x",
-    link: "https://twitter.com/mhmdaljefri",
-  },
-];
 
 export default function RootLayout({
   children,
@@ -49,76 +57,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={font.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <header>
-            <div className="container flex items-center justify-between py-6">
-              <nav>
-                <Link
-                  title="Mohammed Aljefri"
-                  href="/"
-                  className="flex gap-2 items-center"
-                >
-                  <svg
-                    className="border-4 border-black dark:border-white rounded-full"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 40 40"
-                    width="40"
-                    height="40"
-                  >
-                    <rect x="0" y="0" width="20" height="40" fill="white" />
-                    <rect x="20" y="0" width="20" height="40" fill="black" />
-                  </svg>
-                  <Text black>MHMDAljefri</Text>
-                </Link>
-              </nav>
-              <ModeToggle />
-            </div>
-          </header>
-          {children}
+    <html
+      lang="en"
+      className={`dark ${body.variable} ${display.variable} ${mono.variable} ${arabic.variable}`}
+    >
+      <body className={body.className}>
+        <SiteEffects />
+        <Nav />
+        {children}
 
-          <Carousel />
-
-          <footer className="pt-20 pb-4">
-            <div className="container">
-              <div className="flex flex-col md:flex-row gap-8 justify-between items-center mb-4">
-                <div className="flex items-center  gap-4">
-                  <svg
-                    className="border-4 border-black min-w-10 dark:border-white rounded-full"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 40 40"
-                    width="40"
-                    height="40"
-                  >
-                    <rect x="0" y="0" width="20" height="40" fill="white" />
-                    <rect x="20" y="0" width="20" height="40" fill="black" />
-                  </svg>
-                  <Text size={0}>
-                    All rights reserved © Mohammed Aljefri{" "}
-                    {new Date().getFullYear()}
-                  </Text>
-                </div>
-                <div className="flex gap-4 items-center">
-                  {social.map(({ icon, link }) => (
-                    <a
-                      key={icon}
-                      href={link}
-                      className="relative block dark:invert w-6 md:w-8 aspect-square"
-                    >
-                      <Image fill src={`/logos/${icon}.png`} alt={icon} />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </footer>
-        </ThemeProvider>
+        <footer className="pf-footer pf-mono">
+          <span>© {new Date().getFullYear()} Mohammed Aljefri</span>
+          <span style={{ display: "flex", gap: 20 }}>
+            {social.map(({ label, link }) => (
+              <a key={label} href={link} target="_blank" rel="noopener noreferrer">
+                {label}
+              </a>
+            ))}
+          </span>
+        </footer>
       </body>
     </html>
   );

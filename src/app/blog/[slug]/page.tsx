@@ -12,7 +12,7 @@ export default async function Post({ params }: Props) {
   const post = await getPost(params.slug);
 
   return (
-    <main className="flex flex-col min-h-screen">
+    <main className="flex flex-col min-h-screen pf-page">
       <div className="max-w-3xl flex flex-col gap-8 mt-8 mx-auto px-2">
         <Text as="h1" size={6} className="font-bold">
           {post.data.title}

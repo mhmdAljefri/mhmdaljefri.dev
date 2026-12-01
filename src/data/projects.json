@@ -1,26 +1,31 @@
 {
   "list": [
     {
+      "name": "Benchmark",
       "image": "/projects/benchmark.png",
       "link": "https://benchmark.ae/",
       "tags": ["Reactjs", "Gatsbyjs", "Javascript", "Graphql"]
     },
     {
+      "name": "Nabd Solutions",
       "image": "/projects/nabdsolutions.png",
       "link": "https://nabdsolutions.ae/",
       "tags": ["Reactjs", "Nextjs", "TypeScript"]
     },
     {
+      "name": "FindMyTruck",
       "image": "/projects/findmytruck.png",
       "link": "https://findmytruck.ae/",
       "tags": ["Reactjs", "Gatsbyjs", "Javascript", "Graphql"]
     },
     {
+      "name": "NMRRE",
       "image": "/projects/nmrre.png",
       "link": "https://nmrre.com.sa/",
       "tags": ["Reactjs", "Gatsbyjs", "Javascript", "Graphql"]
     },
     {
+      "name": "FAS Law Firm",
       "image": "/projects/faslawfirm.png",
       "link": "https://faslawfirm.com/",
       "tags": ["Reactjs", "Nextjs", "TypeScript"]
